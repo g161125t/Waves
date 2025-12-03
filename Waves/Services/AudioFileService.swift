@@ -28,6 +28,40 @@ final class AudioFileService {
   
   private init () {}
   
+  func importFile(from url: URL) throws -> URL? {
+    let fileManager = FileManager.default
+    
+    let documentsDirectory = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first
+    
+    let destinationURL = documentsDirectory?.appendingPathComponent(url.lastPathComponent)
+    guard !fileManager.fileExists(atPath: destinationURL!.path) else {
+      print("File already exists: \(url.lastPathComponent)")
+      return nil
+    }
+    
+    try fileManager.copyItem(at: url, to: destinationURL!)
+    
+    return destinationURL
+  }
+  
+  func extractAudioFileAttributes(from url: URL) throws -> AudioFileAttributes {
+    let fileManager = FileManager.default
+    
+    let attributes = try fileManager.attributesOfItem(atPath: url.path)
+    
+    let fileName = url.lastPathComponent
+    let fileExtension = url.pathExtension.uppercased()
+    let fileSize = attributes[.size] as? Int64 ?? 0
+    let fileCreatedDate = attributes[.creationDate] as? Date ?? Date()
+    
+    return AudioFileAttributes(
+      fileName: fileName,
+      fileExtension: fileExtension,
+      fileSize: fileSize,
+      fileCreatedDate: fileCreatedDate
+    )
+  }
+  
   func extractAudioMetadata(from url: URL) async throws -> AudioMetadata {
     
     let asset = AVURLAsset(url: url)
@@ -66,37 +100,21 @@ final class AudioFileService {
     )
   }
   
-  func extractAudioFileAttributes(from url: URL) throws -> AudioFileAttributes {
-    let fileManager = FileManager.default
-    
-    let attributes = try fileManager.attributesOfItem(atPath: url.path)
-    
-    let fileName = url.lastPathComponent
-    let fileExtension = url.pathExtension.uppercased()
-    let fileSize = attributes[.size] as? Int64 ?? 0
-    let fileCreatedDate = attributes[.creationDate] as? Date ?? Date()
-    
-    return AudioFileAttributes(
-      fileName: fileName,
-      fileExtension: fileExtension,
-      fileSize: fileSize,
-      fileCreatedDate: fileCreatedDate
+  func makeAudioFile(
+    _ metadata: AudioMetadata,
+    _ attributes: AudioFileAttributes
+  ) -> AudioFileModel {
+    let audioFile = AudioFileModel(
+      title: metadata.title ?? attributes.fileName,
+      artist: metadata.artist ?? "Unknown",
+      album: metadata.album ?? "Unknown",
+      artwork: metadata.artwork,
+      duration: metadata.duration,
+      fileName: attributes.fileName,
+      fileExtension: attributes.fileExtension,
+      fileSize: attributes.fileSize,
+      fileCreatedDate: attributes.fileCreatedDate
     )
-  }
-  
-  func importFile(from url: URL) throws -> URL? {
-    let fileManager = FileManager.default
-    
-    let documentsDirectory = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first
-    
-    let destinationURL = documentsDirectory?.appendingPathComponent(url.lastPathComponent)
-    guard !fileManager.fileExists(atPath: destinationURL!.path) else {
-      print("File already exists: \(url.lastPathComponent)")
-      return nil
-    }
-    
-    try fileManager.copyItem(at: url, to: destinationURL!)
-    
-    return destinationURL
+    return audioFile
   }
 }

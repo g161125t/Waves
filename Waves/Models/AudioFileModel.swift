@@ -11,9 +11,9 @@ import SwiftData
 @Model
 final class AudioFileModel {
   // ID3/Metadata
-  var title: String?
-  var artist: String?
-  var album: String?
+  var title: String
+  var artist: String
+  var album: String
   var artwork: Data?
   
   // File Info
@@ -25,9 +25,9 @@ final class AudioFileModel {
   
   // Initializer
   init(
-    title: String? = nil,
-    artist: String? = nil,
-    album: String? = nil,
+    title: String,
+    artist: String,
+    album: String,
     artwork: Data? = nil,
     duration: TimeInterval,
     fileName: String,

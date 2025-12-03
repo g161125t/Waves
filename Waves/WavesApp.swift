@@ -25,7 +25,7 @@ struct WavesApp: App {
   
   var body: some Scene {
     WindowGroup {
-      ContentView()
+      AudioLibraryView()
     }
     .modelContainer(sharedModelContainer)
   }
