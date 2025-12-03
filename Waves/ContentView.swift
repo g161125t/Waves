@@ -9,58 +9,51 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
-
-    var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
-                }
-                .onDelete(perform: deleteItems)
-            }
-#if os(macOS)
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200)
-#endif
-            .toolbar {
-#if os(iOS)
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
-                }
-#endif
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
+  @Environment(\.modelContext) private var modelContext
+  @Query private var audioFiles: [AudioFileModel]
+  
+  var body: some View {
+    NavigationStack {
+      List {
+        ForEach(audioFiles) { audioFile in
+          NavigationLink {
+            Text("Item at")
+          } label: {
+            Text("Hello!")
+          }
         }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
+        //.onDelete(perform: deleteItems)
+      }
+      .toolbar {
+        ToolbarItem(placement: .navigationBarTrailing) {
+          EditButton()
         }
+        //        ToolbarItem {
+        //          Button(action: addItem) {
+        //            Label("Add Item", systemImage: "plus")
+        //          }
+        //        }
+      }
     }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
-            }
-        }
-    }
+  }
+  
+  //  private func addItem() {
+  //    withAnimation {
+  //      let newItem = Item(timestamp: Date())
+  //      modelContext.insert(newItem)
+  //    }
+  //  }
+  //
+  //  private func deleteItems(offsets: IndexSet) {
+  //    withAnimation {
+  //      for index in offsets {
+  //        modelContext.delete(items[index])
+  //      }
+  //    }
+  //  }
 }
 
 #Preview {
-    ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+  ContentView()
+    .modelContainer(for: AudioFileModel.self, inMemory: true)
 }
