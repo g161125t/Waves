@@ -12,7 +12,7 @@ import UniformTypeIdentifiers
 struct AudioLibraryView: View {
   // MARK: - Properties
   @Environment(\.modelContext) private var modelContext
-  @Query private var audioFiles: [AudioFileModel]
+  @Query(sort: \AudioFileModel.title) private var audioFiles: [AudioFileModel]
   
   @State private var playerManager = AudioPlayerManager()
   @State private var showFileImporter = false
@@ -22,23 +22,38 @@ struct AudioLibraryView: View {
   // MARK: - Body
   var body: some View {
     NavigationStack {
-      List(Array(audioFiles.enumerated()), id: \.element.id) { index, audioFile in
-        Button {
-          playerManager.setPlaylist(audioFiles, startAt: index)
-        } label: {
-          Text(audioFile.fileName)
+      List {
+        ForEach(Array(audioFiles.enumerated()), id: \.element.id)  { index, audioFile in
+          Button {
+            playerManager.setPlaylist(audioFiles, startAt: index)
+          } label: {
+            AudioRowView(
+              audio: audioFile,
+              isPlaying: playerManager.isPlaying && playerManager.currentAudioFile?.id == audioFile.id
+            )
+          }
         }
+        .onDelete(perform: deleteItems)
+        // List Section Separator
+        .listSectionSeparator(.hidden, edges: .top)
+        .listSectionSeparator(.hidden, edges: .bottom)
       }
+      // List Style
+      .listStyle(.plain)
       // MARK: - Navigation Title
       .navigationTitle("Waves")
       // MARK: - Tool Bar
       .toolbar {
-        ToolbarItem {
+        ToolbarItem(placement: .topBarLeading) {
           Button {
-            showFileImporter = true
+            // If true is enough?
+            showFileImporter.toggle()
           } label: {
             Image(systemName: "plus")
           }
+        }
+        ToolbarItem(placement: .topBarTrailing) {
+          EditButton()
         }
       }
       // MARK: - File Importer
@@ -59,16 +74,34 @@ struct AudioLibraryView: View {
             }
           }
         case .failure(let error):
+#if DEBUG
           print(error)
+#endif
         }
       }
     }
   }
   
   // MARK: - Methods
+  private func deleteItems(offsets: IndexSet) {
+    let fileManager = FileManager.default
+    do {
+      try withAnimation {
+        for index in offsets {
+          modelContext.delete(audioFiles[index])
+          try fileManager.removeItem(at: playerManager.getAudioURL(for: audioFiles[index].fileName))
+        }
+      }
+    } catch {
+      print("HEY")
+    }
+  }
+  
   private func importAndSaveAudioFile(from fileURL: URL) async throws {
     guard fileURL.startAccessingSecurityScopedResource() else {
+#if DEBUG
       print("Failed to access security-scoped resource: \(fileURL.lastPathComponent)")
+#endif
       return
     }
     
@@ -89,5 +122,4 @@ struct AudioLibraryView: View {
 
 #Preview {
   AudioLibraryView()
-    .modelContainer(for: AudioFileModel.self, inMemory: true)
 }

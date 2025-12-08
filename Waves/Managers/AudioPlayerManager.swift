@@ -89,7 +89,7 @@ final class AudioPlayerManager: NSObject, AVAudioPlayerDelegate {
   }
   
   // Change name, I don't like it:
-  private func getAudioURL(for fileName: String) -> URL {
+  func getAudioURL(for fileName: String) -> URL {
     let documentsDirectory = FileManager.default.urls(
       for: .documentDirectory,
       in: .userDomainMask
@@ -227,7 +227,8 @@ final class AudioPlayerManager: NSObject, AVAudioPlayerDelegate {
     nowPlayingInfo[MPMediaItemPropertyAlbumTitle] = audioFile.album
     
     nowPlayingInfo[MPMediaItemPropertyPlaybackDuration] = duration
-    nowPlayingInfo[MPNowPlayingInfoPropertyElapsedPlaybackTime] = currentTime
+    // nowPlayingInfo[MPNowPlayingInfoPropertyElapsedPlaybackTime] = currentTime
+    nowPlayingInfo[MPNowPlayingInfoPropertyElapsedPlaybackTime] = audioPlayer?.currentTime
     nowPlayingInfo[MPNowPlayingInfoPropertyPlaybackRate] = isPlaying ? 1.0 : 0.0
     
     if let artworkData = audioFile.artwork, let image = UIImage(data: artworkData) {
