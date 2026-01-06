@@ -6,11 +6,55 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		16BE3E5B2EE7E9CB0072131F /* ShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 16BE3E512EE7E9CA0072131F /* ShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		16BE3E592EE7E9CB0072131F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 16F435DF2EE0062000197122 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 16BE3E502EE7E9CA0072131F;
+			remoteInfo = ShareExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		16BE3E4A2EE6BE590072131F /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				16BE3E5B2EE7E9CB0072131F /* ShareExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		16BE3E512EE7E9CA0072131F /* ShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		16F435E72EE0062000197122 /* Waves.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Waves.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		16BE3E5F2EE7E9CB0072131F /* Exceptions for "ShareExtension" folder in "ShareExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 16BE3E502EE7E9CA0072131F /* ShareExtension */;
+		};
+		16BE3E682EE7F49F0072131F /* Exceptions for "Waves" folder in "ShareExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models/AudioFileModel.swift,
+				Services/AudioFileService.swift,
+			);
+			target = 16BE3E502EE7E9CA0072131F /* ShareExtension */;
+		};
 		16F435F82EE0068800197122 /* Exceptions for "Waves" folder in "Waves" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -21,10 +65,19 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		16BE3E522EE7E9CB0072131F /* ShareExtension */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				16BE3E5F2EE7E9CB0072131F /* Exceptions for "ShareExtension" folder in "ShareExtension" target */,
+			);
+			path = ShareExtension;
+			sourceTree = "<group>";
+		};
 		16F435E92EE0062000197122 /* Waves */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				16F435F82EE0068800197122 /* Exceptions for "Waves" folder in "Waves" target */,
+				16BE3E682EE7F49F0072131F /* Exceptions for "Waves" folder in "ShareExtension" target */,
 			);
 			path = Waves;
 			sourceTree = "<group>";
@@ -32,6 +85,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		16BE3E4E2EE7E9CA0072131F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		16F435E42EE0062000197122 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -46,6 +106,7 @@
 			isa = PBXGroup;
 			children = (
 				16F435E92EE0062000197122 /* Waves */,
+				16BE3E522EE7E9CB0072131F /* ShareExtension */,
 				16F435E82EE0062000197122 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +115,7 @@
 			isa = PBXGroup;
 			children = (
 				16F435E72EE0062000197122 /* Waves.app */,
+				16BE3E512EE7E9CA0072131F /* ShareExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -61,6 +123,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		16BE3E502EE7E9CA0072131F /* ShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 16BE3E5C2EE7E9CB0072131F /* Build configuration list for PBXNativeTarget "ShareExtension" */;
+			buildPhases = (
+				16BE3E4D2EE7E9CA0072131F /* Sources */,
+				16BE3E4E2EE7E9CA0072131F /* Frameworks */,
+				16BE3E4F2EE7E9CA0072131F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				16BE3E522EE7E9CB0072131F /* ShareExtension */,
+			);
+			name = ShareExtension;
+			packageProductDependencies = (
+			);
+			productName = ShareExtension;
+			productReference = 16BE3E512EE7E9CA0072131F /* ShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		16F435E62EE0062000197122 /* Waves */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 16F435F42EE0062200197122 /* Build configuration list for PBXNativeTarget "Waves" */;
@@ -68,10 +152,12 @@
 				16F435E32EE0062000197122 /* Sources */,
 				16F435E42EE0062000197122 /* Frameworks */,
 				16F435E52EE0062000197122 /* Resources */,
+				16BE3E4A2EE6BE590072131F /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				16BE3E5A2EE7E9CB0072131F /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				16F435E92EE0062000197122 /* Waves */,
@@ -93,6 +179,9 @@
 				LastSwiftUpdateCheck = 2610;
 				LastUpgradeCheck = 2610;
 				TargetAttributes = {
+					16BE3E502EE7E9CA0072131F = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
 					16F435E62EE0062000197122 = {
 						CreatedOnToolsVersion = 26.1.1;
 					};
@@ -113,11 +202,19 @@
 			projectRoot = "";
 			targets = (
 				16F435E62EE0062000197122 /* Waves */,
+				16BE3E502EE7E9CA0072131F /* ShareExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		16BE3E4F2EE7E9CA0072131F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		16F435E52EE0062000197122 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -128,6 +225,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		16BE3E4D2EE7E9CA0072131F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		16F435E32EE0062000197122 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -137,7 +241,77 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		16BE3E5A2EE7E9CB0072131F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 16BE3E502EE7E9CA0072131F /* ShareExtension */;
+			targetProxy = 16BE3E592EE7E9CB0072131F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		16BE3E5D2EE7E9CB0072131F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShareExtension/ShareExtensionDebug.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AFNQR6B3ZJ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ShareExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MZA.Waves.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		16BE3E5E2EE7E9CB0072131F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AFNQR6B3ZJ;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ShareExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ShareExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.MZA.Waves.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		16F435F22EE0062200197122 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -259,6 +433,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Waves/WavesDebug.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = AFNQR6B3ZJ;
@@ -353,6 +528,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		16BE3E5C2EE7E9CB0072131F /* Build configuration list for PBXNativeTarget "ShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				16BE3E5D2EE7E9CB0072131F /* Debug */,
+				16BE3E5E2EE7E9CB0072131F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		16F435E22EE0062000197122 /* Build configuration list for PBXProject "Waves" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

@@ -67,7 +67,9 @@ final class AudioPlayerManager: NSObject, AVAudioPlayerDelegate {
   }
   
   private func loadAudio(from audioFile: AudioFileModel) {
-    let audioURL = getAudioURL(for: audioFile.fileName)
+    //let audioURL = getAudioURL(for: audioFile.fileName)
+
+    let audioURL = audioFile.isFileShared ? getAudioURLFromShareExtension(for: audioFile.fileName) : getAudioURL(for: audioFile.fileName)
     activateAudioSession()
     
     do {
@@ -96,6 +98,16 @@ final class AudioPlayerManager: NSObject, AVAudioPlayerDelegate {
     ).first
     
     let audioURL = documentsDirectory!.appending(path: fileName)
+    return audioURL
+  }
+  
+  func getAudioURLFromShareExtension(for fileName: String) -> URL {
+    let appGroupId = "group.com.MZA.Waves"
+    
+    let groupURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupId)
+    
+    let audioURL = groupURL!.appending(path: fileName)
+    
     return audioURL
   }
   

@@ -2,7 +2,7 @@
 //  AudioFileModel.swift
 //  Waves
 //
-//  Created by Adam Miziev on 03/12/2025.
+//  Created by Adam Miziev on 09/12/2025.
 //
 
 import Foundation
@@ -22,6 +22,7 @@ final class AudioFileModel {
   var fileExtension: String
   var fileSize: Int64
   var fileCreatedDate: Date
+  var isFileShared: Bool
   
   // Initializer
   init(
@@ -33,7 +34,8 @@ final class AudioFileModel {
     fileName: String,
     fileExtension: String,
     fileSize: Int64,
-    fileCreatedDate: Date
+    fileCreatedDate: Date,
+    isFileShared: Bool = false
   ) {
     self.title = title
     self.artist = artist
@@ -44,5 +46,6 @@ final class AudioFileModel {
     self.fileExtension = fileExtension
     self.fileSize = fileSize
     self.fileCreatedDate = fileCreatedDate
+    self.isFileShared = isFileShared
   }
 }

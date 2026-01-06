@@ -2,7 +2,7 @@
 //  AudioFileService.swift
 //  Waves
 //
-//  Created by Adam Miziev on 03/12/2025.
+//  Created by Adam Miziev on 09/12/2025.
 //
 
 import Foundation
@@ -28,7 +28,18 @@ final class AudioFileService {
   
   private init () {}
   
-  func importFile(from url: URL) throws -> URL? {
+  func makeAudioFile(from fileURL: URL) async throws -> AudioFileModel? {
+    let url = try copyFile(from: fileURL)
+    guard let destinationURL = url else { return nil }
+    let audioAttributes = try attributes(forFileAt: destinationURL)
+    let audioMetadata = try await metadata(forFileAt: destinationURL)
+    
+    let audioFile = createAudioFile(audioMetadata, audioAttributes)
+    
+    return audioFile
+  }
+  
+  func copyFile(from url: URL) throws -> URL? {
     let fileManager = FileManager.default
     
     let documentsDirectory = fileManager.urls(for: .documentDirectory, in: .userDomainMask).first
@@ -44,7 +55,41 @@ final class AudioFileService {
     return destinationURL
   }
   
-  func extractAudioFileAttributes(from url: URL) throws -> AudioFileAttributes {
+  func saveToAppGroup(from sourceURL: URL) async throws -> AudioFileModel? {
+    let appGroupId = "group.com.MZA.Waves"
+    
+    // 1. Get the Shared App Group Directory
+    guard let groupURL = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupId) else {
+      print("❌ Error: Could not find App Group container. Check entitlements.")
+      return nil
+    }
+    
+    // 2. Define Destination URL (Inside the App Group)
+    let destinationURL = groupURL.appendingPathComponent(sourceURL.lastPathComponent)
+    
+    // 3. Copy the file
+    do {
+      if FileManager.default.fileExists(atPath: destinationURL.path) {
+        try FileManager.default.removeItem(at: destinationURL)
+      }
+      try FileManager.default.copyItem(at: sourceURL, to: destinationURL)
+    } catch {
+      print("❌ File copy failed: \(error)")
+      throw error
+    }
+    
+    // 4. Get Metadata/Attributes from the NEW Shared URL
+    let audioAttributes = try attributes(forFileAt: destinationURL)
+    let audioMetadata = try await metadata(forFileAt: destinationURL)
+    
+    let audioFile = createAudioFile(audioMetadata, audioAttributes)
+    audioFile.isFileShared = true
+    
+    // 5. Create Model
+    return audioFile
+  }
+  
+  func attributes(forFileAt url: URL) throws -> AudioFileAttributes {
     let fileManager = FileManager.default
     
     let attributes = try fileManager.attributesOfItem(atPath: url.path)
@@ -62,7 +107,7 @@ final class AudioFileService {
     )
   }
   
-  func extractAudioMetadata(from url: URL) async throws -> AudioMetadata {
+  func metadata(forFileAt url: URL) async throws -> AudioMetadata {
     
     let asset = AVURLAsset(url: url)
     
@@ -100,7 +145,7 @@ final class AudioFileService {
     )
   }
   
-  func makeAudioFile(
+  func createAudioFile(
     _ metadata: AudioMetadata,
     _ attributes: AudioFileAttributes
   ) -> AudioFileModel {

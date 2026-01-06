@@ -17,8 +17,6 @@ struct AudioLibraryView: View {
   @State private var playerManager = AudioPlayerManager()
   @State private var showFileImporter = false
   
-  private let audioFileService = AudioFileService.shared
-  
   // MARK: - Body
   var body: some View {
     NavigationStack {
@@ -84,20 +82,27 @@ struct AudioLibraryView: View {
   
   // MARK: - Methods
   private func deleteItems(offsets: IndexSet) {
+    withAnimation {
+      for index in offsets {
+        modelContext.delete(audioFiles[index])
+        deleteAudioFile(audioFiles[index])
+      }
+    }
+  }
+  
+  private func deleteAudioFile(_ audio: AudioFileModel) {
     let fileManager = FileManager.default
     do {
-      try withAnimation {
-        for index in offsets {
-          modelContext.delete(audioFiles[index])
-          try fileManager.removeItem(at: playerManager.getAudioURL(for: audioFiles[index].fileName))
-        }
-      }
+      try fileManager.removeItem(at: playerManager.getAudioURL(for: audio.fileName))
     } catch {
-      print("HEY")
+#if DEBUG
+      print("Error deleting audio file: \(error)")
+#endif
     }
   }
   
   private func importAndSaveAudioFile(from fileURL: URL) async throws {
+    let audioFileService = AudioFileService.shared
     guard fileURL.startAccessingSecurityScopedResource() else {
 #if DEBUG
       print("Failed to access security-scoped resource: \(fileURL.lastPathComponent)")
@@ -109,14 +114,12 @@ struct AudioLibraryView: View {
       fileURL.stopAccessingSecurityScopedResource()
     }
     
-    let url = try audioFileService.importFile(from: fileURL)
-    guard let destinationURL = url else { return }
-    let audioAttributes = try audioFileService.extractAudioFileAttributes(from: destinationURL)
-    let audioMetadata = try await audioFileService.extractAudioMetadata(from: destinationURL)
+    let audioFile = try await audioFileService.makeAudioFile(from: fileURL)
     
-    let audioFile = audioFileService.makeAudioFile(audioMetadata, audioAttributes)
+    guard let audio = audioFile else { return }
     
-    modelContext.insert(audioFile)
+    modelContext.insert(audio)
+    try modelContext.save()
   }
 }
 
